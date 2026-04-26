@@ -2,6 +2,7 @@ package push
 
 import (
 	"fmt"
+	"log/slog"
 	"os"
 	"os/exec"
 
@@ -42,8 +43,17 @@ func MainRefHandler(event Event) error {
 		logger.Get().Error(fmt.Sprintln("Can't pull latest code to workdir", DEFAULT_WORK_DIR, ",got: ", err.Error()))
 		return err
 	}
-
 	logger.Get().Debug(fmt.Sprintln("Done pull latest code"))
+
+	cmd = exec.Command("/usr/bin/make")
+	cmd.Dir = "/tmp/.work"
+	out, err := cmd.Output()
+	if err != nil {
+		slog.Info("Runing make", "stdout", out)
+	} else {
+		slog.Info("Runing make failed", "error", err)
+		return err
+	}
 	return nil
 }
 
