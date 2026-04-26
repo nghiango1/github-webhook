@@ -48,7 +48,7 @@ func MainRefHandler(event Event) error {
 	cmd = exec.Command("/usr/bin/make")
 	cmd.Dir = "/tmp/.work"
 	out, err := cmd.Output()
-	if err != nil {
+	if err == nil {
 		slog.Info("Runing make", "stdout", out)
 	} else {
 		slog.Info("Runing make failed", "error", err)
